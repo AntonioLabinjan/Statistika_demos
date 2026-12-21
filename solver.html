@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UVIS FIPU — Interaktivni rješavač v10 (Svi Kolokviji — Doslovni zadaci)</title>
+<title>UVIS FIPU — Interaktivni rješavač v11 (Vodič, Vježbaj sam, Zamke, Princip umnoška i Transformacija)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>
@@ -650,6 +650,84 @@ window.MathJax = {
     overflow-x: auto;
   }
 
+
+  /* Practice Mode (Vježbaj sam) */
+  .practice-hidden {
+    filter: blur(8px);
+    user-select: none;
+    pointer-events: none;
+    transition: filter 0.25s ease;
+  }
+  .practice-overlay {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 18px;
+    margin-bottom: 12px;
+    background: var(--warning-soft);
+    border: 1px dashed var(--warning);
+    border-radius: 10px;
+    color: #92400e;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-align: center;
+  }
+  .trap-box {
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    border-left: 4px solid #ea580c;
+    border-radius: 9px;
+    padding: 12px 15px;
+    font-size: 0.85rem;
+    color: #9a3412;
+    margin-top: 12px;
+  }
+  .trap-box b { color: #7c2d12; }
+  .wizard-opt {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-alt);
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s;
+    width: 100%;
+  }
+  .wizard-opt:hover {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .wizard-opt-title { font-weight: 700; font-size: 0.88rem; color: var(--text); }
+  .wizard-opt-sub { font-size: 0.78rem; color: var(--text-muted); }
+  .toggle-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text);
+    transition: all 0.15s;
+  }
+  .toggle-pill.active {
+    background: var(--warning-soft);
+    border-color: var(--warning);
+    color: #92400e;
+  }
+
+  .edu-tip-plain { margin-top:8px; padding:8px 10px; background:rgba(56,189,248,.14); border-left:3px solid #38bdf8; border-radius:6px; color:#e0f2fe; font-size:.78rem; line-height:1.45; }
+  .edu-tip-plain .edu-tip-label { color:#7dd3fc; }
+  .edu-tip-pop { max-height:70vh; overflow-y:auto; }
 </style>
 </head>
 <body>
@@ -669,7 +747,7 @@ window.MathJax = {
       <div class="brand-badge">Σ</div>
       <div>
         <div>UVIS FIPU Solver</div>
-        <div class="brand-sub">Uvod u vjerojatnost i statistiku · v10</div>
+        <div class="brand-sub">Uvod u vjerojatnost i statistiku · v11</div>
       </div>
     </div>
     <div class="search-box">
@@ -1000,12 +1078,14 @@ const CATEGORIES = [
     id: 'cat1', title: '1. Opisna statistika',
     items: [
       { id: 'desc_quant', name: 'Kvantitativni podaci' },
-      { id: 'desc_qual', name: 'Kvalitativni podaci' }
+      { id: 'desc_qual', name: 'Kvalitativni podaci' },
+      { id: 'lin_trans', name: 'Linearna transformacija (ax+b)' }
     ]
   },
   {
     id: 'cat2', title: '2. Kombinatorika i događaji',
     items: [
+      { id: 'mult_rule', name: 'Princip umnoška' },
       { id: 'comb', name: 'Kombinatorika' },
       { id: 'events', name: 'Operacije s događajima' },
       { id: 'bayes', name: 'Bayesov teorem' }
@@ -1059,6 +1139,7 @@ const CATEGORIES = [
   {
     id: 'cat8', title: '8. Kolokviji (Step-by-Step)',
     items: [
+      { id: 'wizard', name: 'Koji alat da koristim?' },
       { id: 'kolokviji_hub', name: 'Svi tipovi zadataka (1a, 1b, 2a, 2b)' }
     ]
   }
@@ -1430,6 +1511,119 @@ const renderers = {
   }
 };
 
+
+renderers.wizard = {
+  cat: '8. Kolokviji (Step-by-Step)',
+  title: 'Koji alat da koristim? (Brzi vodič)',
+  desc: 'Odgovori na jedno pitanje o svom zadatku i alat će te automatski odvesti na pravi kalkulator.',
+  html: () => `
+    <div class="card">
+      <div class="card-title">1. Što se traži u zadatku?</div>
+      <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))">
+        <button class="wizard-opt" onclick="selectTool('desc_quant')">
+          <span class="wizard-opt-title">Prosjek, medijan, mod, percentil, varijanca</span>
+          <span class="wizard-opt-sub">Zadan je niz brojeva (opisna statistika)</span>
+        </button>
+        <button class="wizard-opt" onclick="selectTool('desc_qual')">
+          <span class="wizard-opt-title">Tablica frekvencija za riječi / kategorije</span>
+          <span class="wizard-opt-sub">Npr. vrste drveća, krvne grupe, marke auta</span>
+        </button>
+        <button class="wizard-opt" onclick="selectTool('lin_trans')">
+          <span class="wizard-opt-title">Usporedba varijance dva niza (y = ax + b)</span>
+          <span class="wizard-opt-sub">Jesu li varijance iste nakon pomaka/skaliranja?</span>
+        </button>
+        <button class="wizard-opt" onclick="selectTool('mult_rule')">
+          <span class="wizard-opt-title">Koliko različitih slijedova / puteva ima?</span>
+          <span class="wizard-opt-sub">Princip umnoška: predjelo · glavno · desert</span>
+        </button>
+        <button class="wizard-opt" onclick="selectTool('events')">
+          <span class="wizard-opt-title">Unija, razlika, komplement ili nezavisnost</span>
+          <span class="wizard-opt-sub">Zadani su događaji A, B (i C) na kockici/kartama</span>
+        </button>
+        <button class="wizard-opt" onclick="selectTool('bayes')">
+          <span class="wizard-opt-title">Dvije vrećice / kutije / bacanje novčića pa izvlačenje</span>
+          <span class="wizard-opt-sub">Potpuna vjerojatnost i Bayesov teorem</span>
+        </button>
+        <button class="wizard-opt" onclick="selectTool('two_disc')">
+          <span class="wizard-opt-title">Dvije tablice razdioba (X i Y)</span>
+          <span class="wizard-opt-sub">E(X + Y), Var(2X − Y), E(X²S²)</span>
+        </button>
+        <button class="wizard-opt" onclick="selectTool('cont_piece')">
+          <span class="wizard-opt-title">Funkcija gustoće f(x) s konstantom C (po dijelovima)</span>
+          <span class="wizard-opt-sub">Vitičasta zagrada na dva intervala</span>
+        </button>
+        <button class="wizard-opt" onclick="selectTool('disc_binom')">
+          <span class="wizard-opt-title">n nezavisnih bacanja novčića (p = ...)</span>
+          <span class="wizard-opt-sub">Binomna razdioba B(n, p)</span>
+        </button>
+        <button class="wizard-opt" onclick="selectTool('cont_norm')">
+          <span class="wizard-opt-title">Normalna razdioba s μ, σ i zadanim Φ(z)</span>
+          <span class="wizard-opt-sub">Npr. težina kruha u pekari</span>
+        </button>
+        <button class="wizard-opt" onclick="selectTool('hyp_mean')">
+          <span class="wizard-opt-title">Provjera tvrdnje tvornice (α = 5%)</span>
+          <span class="wizard-opt-sub">Testiranje hipoteza H₀: μ = μ₀</span>
+        </button>
+        <button class="wizard-opt" onclick="selectTool('lin_reg')">
+          <span class="wizard-opt-title">Parovi (x, y) i jednadžba pravca</span>
+          <span class="wizard-opt-sub">Linearna regresija i predviđanje za x₀</span>
+        </button>
+      </div>
+    </div>`
+};
+
+renderers.mult_rule = {
+  cat: '2. Kombinatorika i događaji',
+  title: 'Princip umnoška (Kartezijev produkt)',
+  desc: 'Za odabir po jednog elementa iz više neovisnih skupova K₁, K₂, ..., Kₘ ukupan broj kombinacija je umnožak njihovih veličina (Kolokvij 1a i 1b, Zadatak 3).',
+  html: () => `
+    <div class="card">
+      <div class="form-grid">
+        <div class="field" style="grid-column: span 2">
+          <label>Veličine skupova |K₁|, |K₂|, ..., |Kₘ| (odvojene zarezom)</label>
+          <input type="text" id="mr_vals" value="6, 12, 4" placeholder="npr. 6, 12, 4">
+          <div class="field-hint">Primjer: 6 predjela, 12 glavnih jela, 4 deserta → 6, 12, 4</div>
+        </div>
+        <div class="field">
+          <label>Nazivi skupova (opcionalno, odvojeni zarezom)</label>
+          <input type="text" id="mr_labels" value="Predjelo, Glavno jelo, Desert">
+        </div>
+      </div>
+      <div class="actions-row">
+        <button class="btn btn-primary" onclick="run_mult_rule()">Izračunaj</button>
+        <button class="btn btn-secondary btn-sm" onclick="document.getElementById('mr_vals').value='4, 5, 6';document.getElementById('mr_labels').value='Pula→Trst, Trst→Venecija, Venecija→Milano';run_mult_rule()">Učitaj Kolokvij 1b (Z3)</button>
+      </div>
+    </div>
+    <div id="mr_out"></div>`,
+  run: run_mult_rule
+};
+
+renderers.lin_trans = {
+  cat: '1. Opisna statistika',
+  title: 'Linearna transformacija podataka (y = ax + b)',
+  desc: 'Uspoređuje srednju vrijednost i varijancu izvornog niza x i transformiranog niza yᵢ = a·xᵢ + b (Kolokvij 1b, Zadatak 2).',
+  html: () => `
+    <div class="card">
+      <div class="form-grid">
+        <div class="field" style="grid-column: span 2">
+          <label>Izvorni niz x (odvojen zarezom)</label>
+          <input type="text" id="lt_x" value="-5, -3, -1, 0, 1, 3, 5">
+        </div>
+        <div class="field"><label>Multiplikator a</label><input type="number" id="lt_a" value="1" step="any"></div>
+        <div class="field"><label>Pomak b</label><input type="number" id="lt_b" value="6" step="any"></div>
+        <div class="field">
+          <label>Tip varijance</label>
+          <select id="lt_kind"><option value="sample">Uzorak (n − 1)</option><option value="pop">Populacija (N)</option></select>
+        </div>
+      </div>
+      <div class="actions-row">
+        <button class="btn btn-primary" onclick="run_lin_trans()">Izračunaj i usporedi</button>
+      </div>
+    </div>
+    <div id="lt_out"></div>`,
+  run: run_lin_trans
+};
+
 renderers.lin_reg = {
   cat: '7. Regresija i dvije varijable',
   title: 'Linearna regresija (y = α̂ + β̂x)',
@@ -1543,11 +1737,11 @@ renderers.kolokviji_hub = {
         col: 'Kolokvij 1a · 4.12.2024.',
         name: 'Zadatak 3 (2 boda)',
         desc: 'Dolazite u restoran s namjerom da pojedete predjelo, glavno jelo i desert. Pretpostavimo da je na meniju 6 predjela, 12 glavnih jela i 4 deserta. Koliko različitih slijedova (tri jela koja uključuju predjelo, glavno jelo i desert) možete ukupno odabrati?',
-        tool: 'comb',
+        tool: 'mult_rule',
         fn: () => {
-          document.getElementById('cb_n').value = '12';
-          document.getElementById('cb_k').value = '3';
-          run_comb();
+          document.getElementById('mr_vals').value = '6, 12, 4';
+          document.getElementById('mr_labels').value = 'Predjelo, Glavno jelo, Desert';
+          run_mult_rule();
         }
       },
       {
@@ -1601,21 +1795,23 @@ renderers.kolokviji_hub = {
         col: 'Kolokvij 1b · 4.12.2024.',
         name: 'Zadatak 2 (2 boda)',
         desc: 'Zadana su dva niza podatka x = (−5, −3, −1, 0, 1, 3, 5) i y = (1, 3, 5, 6, 7, 9, 11). Usporedite njihove varijance. Da li su iste? Obrazložite/izračunajte.',
-        tool: 'desc_quant',
+        tool: 'lin_trans',
         fn: () => {
-          document.getElementById('dq_data').value = '-5, -3, -1, 0, 1, 3, 5';
-          run_desc_quant();
+          document.getElementById('lt_x').value = '-5, -3, -1, 0, 1, 3, 5';
+          document.getElementById('lt_a').value = '1';
+          document.getElementById('lt_b').value = '6';
+          run_lin_trans();
         }
       },
       {
         col: 'Kolokvij 1b · 4.12.2024.',
         name: 'Zadatak 3 (2 boda)',
         desc: 'Pretpostavimo da se od Pule do Trsta može doći prolazeći preko 4 različite ceste, od Trsta do Venecije preko 5 i od Venecije do Milana preko 6 različitih cesta. Na koliko se različitih načina (prolaskom barem jedne dionice puta različitom cestom) može doći od Pule do Milana (preko Trsta i Venecije)?',
-        tool: 'comb',
+        tool: 'mult_rule',
         fn: () => {
-          document.getElementById('cb_n').value = '6';
-          document.getElementById('cb_k').value = '3';
-          run_comb();
+          document.getElementById('mr_vals').value = '4, 5, 6';
+          document.getElementById('mr_labels').value = 'Pula→Trst, Trst→Venecija, Venecija→Milano';
+          run_mult_rule();
         }
       },
       {
@@ -1867,7 +2063,14 @@ function stepGuide(steps, title = 'Korak-po-korak postupak (Photomath stil)') {
   </div>`;
 }
 
-function typeset() { if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise().catch(()=>{}); }
+function typeset(tries = 0) {
+  if (window.MathJax && MathJax.typesetPromise) {
+    MathJax.typesetClear && MathJax.typesetClear();
+    MathJax.typesetPromise().catch(() => {});
+  } else if (tries < 80) {
+    setTimeout(() => typeset(tries + 1), 250);
+  }
+}
 
 function run_desc_quant() {
   const raw = document.getElementById('dq_data').value;
@@ -1924,6 +2127,7 @@ function run_desc_quant() {
         { t: 'Varijanca i standardna devijacija', d: kind==='sample' ? 'Uzoračka varijanca dijeli s $n - 1$ (Besselova korekcija).' : 'Populacijska varijanca dijeli s $N$.', m: `$$${kind==='sample'?'s^2':'\\sigma^2'} = \\frac{${fmt(s.reduce((a,x)=>a+(x-mean)**2,0),4)}}{${kind==='sample'?n-1:n}} = ${fmt(vari,4)},\\quad ${kind==='sample'?'s':'\\sigma'} = \\sqrt{${fmt(vari,4)}} = ${fmt(sd,4)}$$` },
         { t: 'Mjere oblika (ukošenost i rastegnutost)', d: 'Centralni momenti $m_2, m_3, m_4$ određuju asimetriju i spljoštenost distribucije.', m: `$$sk = \\frac{m_3}{m_2^{3/2}} = ${fmt(sk,4)},\\quad qsk = \\frac{Q_3+Q_1-2Q_2}{Q_3-Q_1} = ${fmt(qsk,4)},\\quad ku = \\frac{m_4}{m_2^2}-3 = ${fmt(ku,4)}$$` }
       ])}
+      <div class="trap-box"><b>Pazi na zamku:</b> Na kolokviju se za percentil/kvartil koristi definicija iz skripte (<code>type = 2</code>: ako je $np$ cijeli broj, uzima se prosjek dva susjedna člana). R po zadanom koristi <code>type = 7</code>, što može dati malo drugačiji broj.</div>
       ${rCodeBlock(`x <- c(${arr.join(', ')})
 mean(x); median(x); var(x); sd(x)
 quantile(x, probs = c(0.25, 0.5, 0.75), type = ${qt})
@@ -1959,7 +2163,7 @@ function run_desc_qual() {
       </div>
       ${stepGuide([
         { t: 'Prebrojavanje frekvencija', d: `Ukupno imamo $n = ${n}$ opažanja raspoređenih u ${rows.length} različitih kategorija.` },
-        { t: 'Relativne i postotne frekvencije', d: 'Za svaku kategoriju računamo $r_i = f_i / n$ i postotak $r_i \\cdot 100\%$.', m: `$$\\sum f_i = ${n},\\quad \\sum r_i = 1.0000$$` },
+        { t: 'Relativne i postotne frekvencije', d: 'Za svaku kategoriju računamo $r_i = f_i / n$ i postotak $r_i \\cdot 100\\%$.', m: `$$\\sum f_i = ${n},\\quad \\sum r_i = 1.0000$$` },
         { t: 'Određivanje moda', d: `Najčešća kategorija (mod) je <b>${mode}</b> s frekvencijom $f = ${rows[0][1]}$ (${fmt(rows[0][1]/n*100,1)}%).` }
       ])}
       ${rCodeBlock(`x <- c(${items.map(i=>`"${i}"`).join(', ')})
@@ -1967,6 +2171,7 @@ table(x)
 prop.table(table(x))
 barplot(table(x))`)}
     </div>`;
+  typeset();
 }
 
 function run_comb() {
@@ -2025,8 +2230,9 @@ function run_events() {
         { t: 'Provjera nezavisnosti', d: `Uspoređujemo $P(A \\cap B) = ${fmt(pab,4)}$ s umnoškom $P(A)\\cdot P(B) = ${fmt(pa*pb,4)}$.`, m: `$$P(A\\cap B) ${indep?'=':'\\neq'} P(A)\\cdot P(B) \\implies \\text{${indep?'nezavisni':'zavisni'}}$$` }
       ])}
       <div class="callout ${indep?'callout-success':'callout-warning'}">
-        Događaji A i B su <b>${indep?'NEZAVISNI':'ZAVISNI'}</b> jer je $P(A\\cap B)=${fmt(pab,4)}$ ${indep?'=':'≠'} $P(A)P(B)=${fmt(pa*pb,4)}$.
+        Događaji A i B su <b>${indep?'NEZAVISNI':'ZAVISNI'}</b> jer je $P(A\\cap B)=${fmt(pab,4)} ${indep?'=':'\\neq'} P(A)P(B)=${fmt(pa*pb,4)}$.
       </div>
+      <div class="trap-box"><b>Pazi na zamku:</b> Za nezavisnost <b>tri</b> događaja ($A, B, C$) na kolokviju treba provjeriti <b>sva 4 uvjeta</b>: tri para ($A\\cap B$, $A\\cap C$, $B\\cap C$) i trostruki presjek ($A\\cap B\\cap C$).</div>
     </div>`;
   typeset();
 }
@@ -2170,6 +2376,7 @@ function run_disc_geom() {
       <div class="chart-box"><h4>PMF: Geometrijska Geom(${p})</h4>${svgDiscreteBars(items, x=>discOpMatch(op,x,a))}</div>
       ${rCodeBlock(`dgeom(${Math.floor(a)}, prob=${p})\npgeom(${Math.floor(a)}, prob=${p})`)}
     </div>`;
+  typeset();
 }
 
 function run_disc_hyper() {
@@ -2193,6 +2400,7 @@ function run_disc_hyper() {
       <div class="chart-box"><h4>PMF: Hipergeometrijska</h4>${svgDiscreteBars(items, x=>discOpMatch(op,x,a))}</div>
       ${rCodeBlock(`dhyper(${Math.floor(a)}, m=${K}, n=${N-K}, k=${n})\nphyper(${Math.floor(a)}, m=${K}, n=${N-K}, k=${n})`)}
     </div>`;
+  typeset();
 }
 
 function parseDensityExpr(rawExpr) {
@@ -2413,6 +2621,7 @@ function run_cont_unif() {
       <div class="chart-box"><h4>Gustoća f(x) — U(${a}, ${b})</h4>${svgContinuousCurve({minX:a-(b-a)*0.2,maxX:b+(b-a)*0.2,pdfFn:t=>t>=a&&t<=b?1/(b-a):0,shadeFn:t=>t>=a&&t<=x,vlines:[{x,label:`x=${x}`}]})}</div>
       ${rCodeBlock(`punif(${x}, min=${a}, max=${b})`)}
     </div>`;
+  typeset();
 }
 
 function run_cont_chi2() {
@@ -2431,6 +2640,7 @@ function run_cont_chi2() {
       <div class="chart-box"><h4>Gustoća χ²(${df})</h4>${svgContinuousCurve({minX:0.01,maxX:Math.max(x*1.4,df+4*Math.sqrt(2*df)),pdfFn:v=>chi2Pdf(v,df),shadeFn:op==='le'?v=>v<=x:v=>v>=x,vlines:[{x,label:`x=${x}`}]})}</div>
       ${rCodeBlock(`pchisq(${x}, df=${df}, lower.tail=${op==='le'?'TRUE':'FALSE'})`)}
     </div>`;
+  typeset();
 }
 
 function run_cont_t() {
@@ -2447,6 +2657,7 @@ function run_cont_t() {
       <div class="chart-box"><h4>Gustoća t(${df})</h4>${svgContinuousCurve({minX:-4.5,maxX:4.5,pdfFn:v=>tPdf(v,df),shadeFn:op==='le'?v=>v<=x:op==='ge'?v=>v>=x:v=>Math.abs(v)>=Math.abs(x),vlines:[{x,label:`t=${x}`}]})}</div>
       ${rCodeBlock(`pt(${x}, df=${df}, lower.tail=${op==='le'?'TRUE':'FALSE'})`)}
     </div>`;
+  typeset();
 }
 
 function run_clt() {
@@ -2521,6 +2732,7 @@ function run_ci_prop() {
       </div>
       ${rCodeBlock(`p_hat <- ${k}/${n}\nz <- qnorm(${1-(1-cl)/2})\nE <- z * sqrt(p_hat*(1-p_hat)/${n})\nc(p_hat-E, p_hat+E)`)}
     </div>`;
+  typeset();
 }
 
 function run_hyp_mean() {
@@ -2580,6 +2792,64 @@ function run_hyp_prop() {
         <b>Odluka:</b> ${reject ? 'ODBACUJEMO H₀' : 'NE ODBACUJEMO H₀'} na razini α = ${alpha}.
       </div>
     </div>`;
+  typeset();
+}
+
+
+function run_mult_rule() {
+  const vals = document.getElementById('mr_vals').value.split(/[\s,;]+/).map(Number).filter(v => Number.isFinite(v) && v >= 0);
+  const labels = document.getElementById('mr_labels').value.split(',').map(s => s.trim()).filter(Boolean);
+  const out = document.getElementById('mr_out');
+  if (!vals.length) { out.innerHTML = `<div class="callout callout-danger">Unesite barem jedan nenegativan broj.</div>`; return; }
+  const total = vals.reduce((a, b) => a * b, 1);
+  out.innerHTML = `
+    <div class="card">
+      <div class="kpi-grid">
+        <div class="kpi highlight"><div class="kpi-label">Ukupan broj načina |K|</div><div class="kpi-val">${fmt(total, 0)}</div></div>
+        <div class="kpi"><div class="kpi-label">Broj koraka / skupova (m)</div><div class="kpi-val">${vals.length}</div></div>
+      </div>
+      ${stepGuide([
+        { t: 'Formiranje skupova', d: vals.map((v, i) => `$|K_${i+1}| = ${v}$${labels[i] ? ` (${labels[i]})` : ''}`).join(', ') },
+        { t: 'Primjena principa umnoška (Kartezijev produkt)', m: `$$|K| = ${vals.map((_,i)=>`|K_${i+1}|`).join(' \\cdot ')} = ${vals.join(' \\cdot ')} = ${fmt(total, 0)}$$` }
+      ])}
+      <div class="trap-box"><b>Pazi na zamku:</b> Ako biramo po jedan element iz <i>različitih</i> skupina (npr. 1 predjelo + 1 glavno + 1 desert), koristimo <b>množenje</b>, a NE zbrajanje ni binomni koeficijent.</div>
+      ${rCodeBlock(`k <- c(${vals.join(', ')})\nprod(k)   # ukupan broj različitih odabira`)}
+    </div>`;
+  typeset();
+}
+
+function run_lin_trans() {
+  const xs = document.getElementById('lt_x').value.split(/[\s,;]+/).map(Number).filter(Number.isFinite);
+  const a = Number(document.getElementById('lt_a').value);
+  const b = Number(document.getElementById('lt_b').value);
+  const kind = document.getElementById('lt_kind').value;
+  const out = document.getElementById('lt_out');
+  if (xs.length < 2) { out.innerHTML = `<div class="callout callout-danger">Unesite barem 2 broja.</div>`; return; }
+  const n = xs.length;
+  const ys = xs.map(x => a * x + b);
+  const mx = xs.reduce((s,v)=>s+v,0)/n;
+  const my = ys.reduce((s,v)=>s+v,0)/n;
+  const denom = kind === 'sample' ? n - 1 : n;
+  const vx = xs.reduce((s,v)=>s+(v-mx)**2,0)/denom;
+  const vy = ys.reduce((s,v)=>s+(v-my)**2,0)/denom;
+  out.innerHTML = `
+    <div class="card">
+      <div class="kpi-grid">
+        <div class="kpi highlight"><div class="kpi-label">Sredina x̄ / ȳ</div><div class="kpi-val" style="font-size:1.05rem">${fmt(mx,3)} / ${fmt(my,3)}</div></div>
+        <div class="kpi highlight"><div class="kpi-label">Var(x)</div><div class="kpi-val">${fmt(vx,4)}</div></div>
+        <div class="kpi highlight"><div class="kpi-label">Var(y) = a²·Var(x)</div><div class="kpi-val">${fmt(vy,4)}</div></div>
+        <div class="kpi"><div class="kpi-label">Jesu li varijance iste?</div><div class="kpi-val" style="font-size:1rem">${Math.abs(a*a-1)<1e-9 ? 'DA (iste)' : 'NE'}</div></div>
+      </div>
+      <div class="callout callout-info">Transformirani niz: <code>y = (${ys.map(v=>fmt(v,2)).join(', ')})</code></div>
+      ${stepGuide([
+        { t: 'Srednja vrijednost i varijanca izvornog niza x', m: `$$\\bar{x} = ${fmt(mx,4)},\\quad Var(x) = ${fmt(vx,4)}$$` },
+        { t: 'Pravilo za linearnu transformaciju y = ax + b', m: `$$\\bar{y} = a\\bar{x} + b = ${a}\\cdot(${fmt(mx,4)}) + (${b}) = ${fmt(my,4)}$$` },
+        { t: 'Utjecaj na varijancu (pomak b NE mijenja varijancu!)', m: `$$Var(y) = a^2 Var(x) = (${a})^2 \\cdot ${fmt(vx,4)} = ${fmt(vy,4)}$$` }
+      ])}
+      <div class="trap-box"><b>Pazi na zamku:</b> Dodavanje konstante <b>b</b> (npr. $+6$ svakom broju) pomiče cijeli niz, ali <b>ne mijenja raspršenost</b> pa varijanca ostaje ista! Samo množenje s <b>a</b> mijenja varijancu (i to s $a^2$).</div>
+      ${rCodeBlock(`x <- c(${xs.join(', ')})\ny <- ${a} * x + (${b})\nc(mean_x = mean(x), mean_y = mean(y))\nc(var_x = var(x), var_y = var(y))`)}
+    </div>`;
+  typeset();
 }
 
 function run_lin_reg() {
@@ -2736,6 +3006,25 @@ function renderNav(filter='') {
 function filterNav(v) { renderNav(v); }
 
 const TOOL_GUIDES = {
+  wizard: {
+    why: 'Pomaže ti odmah prepoznati koji alat odgovara tvom zadatku s kolokvija.',
+    how: 'Klikni na opis koji najviše sliči tekstu tvog zadatka.',
+    spot: 'Koristi na početku učenja kad još nisi siguran je li zadatak npr. binomna, Bayes ili z-test.',
+    ref: 'Svi kolokviji 1a, 1b, 2a, 2b (2024./25.)'
+  },
+  mult_rule: {
+    why: 'Broji ukupan broj mogućih slijedova kad biramo po jedan element iz više neovisnih skupova.',
+    how: 'Pomnožimo veličine svih skupova: |K| = |K₁| · |K₂| · ... · |Kₘ|.',
+    spot: '„Koliko različitih slijedova (predjelo, glavno, desert)“ ili „puteva od Pule do Milana preko Trsta i Venecije“.',
+    ref: 'Kolokvij 1a i 1b (Zadatak 3)'
+  },
+  lin_trans: {
+    why: 'Pokazuje kako dodavanje konstante b ili množenje s a utječe na sredinu i varijancu podataka.',
+    how: 'ȳ = a·x̄ + b, a Var(y) = a²·Var(x). Pomak b ne mijenja varijancu.',
+    spot: '„Zadana su dva niza x i y. Usporedite njihove varijance. Da li su iste?“',
+    ref: 'Kolokvij 1b (Zadatak 2)'
+  },
+
   desc_quant: {
     why: 'Sažima niz brojeva u ključne mjere lokacije (sredina, medijan, mod), raspršenosti (varijanca, std. devijacija, IQR) i oblika (ukošenost, rastegnutost).',
     how: 'Sortira podatke uzlazno, računa x̄ = Σxᵢ/n, kvantile po definiciji type=2 (ako je np cijeli broj, uzima prosjek susjednih članova), te s² dijeljenjem s n−1 za uzorak.',
@@ -2894,6 +3183,39 @@ const TOOL_GUIDES = {
   }
 };
 
+const PLAIN = {
+  wizard: 'Ne znaš odakle krenuti? Pročitaj zadatak i klikni gumb koji zvuči najsličnije.',
+  mult_rule: 'Samo pomnoži brojeve izbora: 6 predjela, 12 glavnih i 4 deserta daju 6 × 12 × 4.',
+  lin_trans: 'Ako svakom broju dodaš 6, prosjek naraste za 6, ali razmaci ostaju isti pa se varijanca ne mijenja. Kad množiš brojeve, varijanca se množi kvadratom tog broja.',
+  desc_quant: 'Posloži brojeve po veličini. Prosjek = zbroj podijeljen s brojem podataka. Medijan = sredina niza. Mod = najčešći broj. Varijanca = koliko su brojevi raštrkani oko prosjeka.',
+  desc_qual: 'Prebroji koliko se puta pojavi svaka riječ. Relativna frekvencija je taj broj podijeljen s ukupnim brojem (udio od 0 do 1).',
+  comb: 'Dva pitanja: 1) Je li bitan redoslijed (šifra da, ekipa ne)? 2) Smije li se isto ponoviti? Po odgovorima biraš formulu.',
+  events: 'Unija = „A ili B” (zbroji pa oduzmi ono što je u oba). Presjek = „i A i B”. Nezavisni su ako je vjerojatnost oba jednaka umnošku pojedinačnih.',
+  bayes: 'Za svaku kutiju pomnoži šansu kutije sa šansom traženog iz nje pa zbroji. Za Bayesa („unatrag”) dio za traženu kutiju podijeli s tim zbrojem.',
+  disc_gen: 'E(X): svaku vrijednost pomnoži s vjerojatnošću i zbroji. E(X²): isto, ali vrijednost prvo kvadriraj. Varijanca = E(X²) minus kvadrat od E(X).',
+  disc_binom: 'Istu stvar ponoviš n puta i pitaš kolika je šansa za točno k uspjeha. Prosjek = broj pokušaja × šansa uspjeha.',
+  disc_pois: 'Znaš koliko se nešto u prosjeku dogodi (λ, npr. 3 poziva na sat) i tražiš šansu da se dogodi točno k puta.',
+  disc_geom: 'Broji koliko puta promašiš prije prvog pogotka.',
+  disc_hyper: 'Izvlačiš karte i ne vraćaš ih, pa se šanse svakim izvlačenjem mijenjaju.',
+  cont_gen: 'Ukupna površina ispod krivulje mora biti 1 (iz toga nađeš C). Vjerojatnost između dva broja je površina između njih.',
+  cont_norm: 'Od broja oduzmi prosjek μ i podijeli sa σ da dobiješ z, pa potraži Φ(z).',
+  cont_exp: 'Koliko čekaš da se nešto dogodi (ili da uređaj crkne). Veća stopa λ znači kraće prosječno čekanje, 1/λ.',
+  cont_unif: 'Svi dijelovi intervala od a do b jednake duljine imaju jednaku šansu (pravokutnik). Prosjek je na pola puta.',
+  cont_chi2: 'Nikad nije negativna; koristi se kad stvarne podatke uspoređujemo s očekivanima.',
+  cont_t: 'Slična normalnoj, samo s debljim krajevima kad je uzorak mali i ne znaš pravu devijaciju.',
+  clt: 'Kao obična normalna, ali gledaš prosjek n komada pa umjesto σ koristiš σ/√n.',
+  ci_mean: 'Oko prosjeka uzorka napraviš raspon „malo dolje, malo gore”. Kad bi postupak ponavljao mnogo puta, oko 95% takvih raspona (za 95%) pogodilo bi pravi prosjek.',
+  ci_prop: 'Isto kao za prosjek, samo procjenjuješ udio (npr. koliko posto ljudi nešto podržava).',
+  hyp_mean: 'Netko nešto tvrdi (H₀). Ako uzorak previše odudara od tvrdnje (p < α), odbacuješ H₀. To je dokaz protiv tvrdnje, ne apsolutna sigurnost.',
+  hyp_prop: 'Ista provjera tvrdnje, samo za udio umjesto prosjeka.',
+  lin_reg: 'Povuci najbolji pravac kroz točke i njime procijeni y za novi x₀.',
+  two_disc: 'E(X+Y) = E(X) + E(Y). Kod varijance nezavisnih varijabli koeficijente kvadriraj, pa minus postaje plus: Var(2X − Y) = 4·Var(X) + Var(Y).',
+  two_dice: 'Nacrtaj tablicu 6×6, u svako polje upiši manji (ili veći) broj, prebroji pojavljivanja i podijeli s 36.',
+  cont_piece: 'Kao običan integral, samo s dvije formule: zbroj obje površine mora biti 1.',
+  kolokviji_hub: 'Zadaci s prošlih kolokvija na jednom mjestu: klikni i prati rješavanje korak po korak.'
+};
+for (const k in PLAIN) if (TOOL_GUIDES[k]) TOOL_GUIDES[k].plain = PLAIN[k];
+
 function eduTooltipHTML(id) {
   const g = TOOL_GUIDES[id];
   if (!g) return '';
@@ -2902,17 +3224,48 @@ function eduTooltipHTML(id) {
     <div class="edu-tip-pop">
       <h5>Brzi vodič za ovu sekciju</h5>
       <div class="edu-tip-row"><span class="edu-tip-label">Zašto nam treba</span>${g.why}</div>
-      <div class="edu-tip-row"><span class="edu-tip-label">Kako se računa</span>${g.how}</div>
+      <div class="edu-tip-row"><span class="edu-tip-label">Kako se računa (matematički)</span>${g.how}</div>
+      ${g.plain ? `<div class="edu-tip-plain"><span class="edu-tip-label">Po domaći (zdravoseljački)</span>${g.plain}</div>` : ''}
       <div class="edu-tip-row"><span class="edu-tip-label">Kako prepoznati u zadatku</span>${g.spot}</div>
       <div class="edu-tip-ref">Izvor: ${g.ref}</div>
     </div>
   </span>`;
 }
 
+let practiceMode = false;
+function togglePracticeMode() {
+  practiceMode = !practiceMode;
+  applyPracticeMode();
+  const btn = document.getElementById('practiceBtn');
+  if (btn) {
+    btn.classList.toggle('active', practiceMode);
+    btn.innerText = practiceMode ? '👁 Otključaj rješenje' : '🙈 Vježbaj sam (sakrij)';
+  }
+}
+function applyPracticeMode() {
+  const outDiv = document.querySelector('#app > div[id$="_out"]');
+  if (!outDiv) return;
+  let ov = document.getElementById('practiceOverlay');
+  if (practiceMode) {
+    outDiv.classList.add('practice-hidden');
+    if (!ov) {
+      ov = document.createElement('div');
+      ov.id = 'practiceOverlay';
+      ov.className = 'practice-overlay';
+      ov.innerHTML = '<div>Pokušaj prvo sam riješiti zadatak na papiru!</div><button class="btn btn-primary btn-sm" onclick="togglePracticeMode()">Prikaži rješenje i postupak</button>';
+      outDiv.parentNode.insertBefore(ov, outDiv);
+    }
+  } else {
+    outDiv.classList.remove('practice-hidden');
+    if (ov) ov.remove();
+  }
+}
+
 function selectTool(id) {
   currentTool = id;
   renderNav(document.getElementById('navSearch').value);
   const t = renderers[id];
+  const canPractice = Boolean(t.run);
   document.getElementById('app').innerHTML = `
     <div class="page-header">
       <div>
@@ -2920,9 +3273,11 @@ function selectTool(id) {
         <h1 class="page-title">${t.title}${eduTooltipHTML(id)}</h1>
         <p class="page-desc">${t.desc}</p>
       </div>
+      ${canPractice ? `<button id="practiceBtn" class="toggle-pill ${practiceMode?'active':''}" onclick="togglePracticeMode()">${practiceMode ? '👁 Otključaj rješenje' : '🙈 Vježbaj sam (sakrij)'}</button>` : ''}
     </div>
     ${t.html()}`;
-  if (t.run) t.run();
+  if (t.run) { t.run(); applyPracticeMode(); }
+  typeset();
   if (window.innerWidth <= 900) {
     document.getElementById('sidebar').classList.remove('open');
     document.getElementById('backdrop').classList.remove('open');
