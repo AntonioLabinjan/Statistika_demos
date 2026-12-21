@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UVIS FIPU — Interaktivni rješavač v7 (Edu Tooltips)</title>
+<title>UVIS FIPU — Interaktivni rješavač v8 (Svi Kolokviji)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>
@@ -669,7 +669,7 @@ window.MathJax = {
       <div class="brand-badge">Σ</div>
       <div>
         <div>UVIS FIPU Solver</div>
-        <div class="brand-sub">Uvod u vjerojatnost i statistiku · v7</div>
+        <div class="brand-sub">Uvod u vjerojatnost i statistiku · v8</div>
       </div>
     </div>
     <div class="search-box">
@@ -1518,17 +1518,35 @@ renderers.kolokviji_hub = {
   desc: 'Odaberi bilo koji tip zadatka iz kolokvija 2024./25. — klikom se otvara odgovarajući alat s unaprijed učitanim brojevima i korak-po-korak postupkom.',
   html: () => {
     const cards = [
-      { col: 'Kolokvij 1a & 1b', name: 'Z1: Aritmetička sredina, mod, medijan, percentil', tool: 'desc_quant', fn: () => { document.getElementById('dq_data').value = '1, 4, 3, -3, 5, 3, 0, -1, -2, 8'; run_desc_quant(); } },
+      // Kolokvij 1a & 1b (Z1–Z6)
+      { col: 'Kolokvij 1a', name: 'Z1: Aritmetička sredina, mod, medijan, percentil', tool: 'desc_quant', fn: () => { document.getElementById('dq_data').value = '1, 4, 3, -3, 5, 3, 0, -1, -2, 8'; run_desc_quant(); } },
       { col: 'Kolokvij 1a', name: 'Z2: Tablica frekvencija (vrste drveća)', tool: 'desc_qual', fn: () => { document.getElementById('dql_data').value = 'hrast, hrast, čempres, alepski bor, alepski bor, hrast, jela, alepski bor, čempres, hrast, čempres, alepski bor, jela, alepski bor, hrast'; run_desc_qual(); } },
-      { col: 'Kolokvij 1a & 1b', name: 'Z5: Formula potpune vjerojatnosti i Bayes', tool: 'bayes', fn: () => { document.getElementById('by_h').value = '0.55, 0.45'; document.getElementById('by_ah').value = '0.3, 0.6'; run_bayes(); } },
+      { col: 'Kolokvij 1a', name: 'Z3: Kombinatorika (permutacije / kombinacije)', tool: 'comb', fn: () => { document.getElementById('cb_n').value = '10'; document.getElementById('cb_k').value = '3'; run_comb(); } },
+      { col: 'Kolokvij 1a', name: 'Z4: Operacije s događajima (unija, razlika, komplement)', tool: 'events', fn: () => { document.getElementById('ev_a').value = '0.4'; document.getElementById('ev_b').value = '0.5'; document.getElementById('ev_ab').value = '0.2'; run_events(); } },
+      { col: 'Kolokvij 1a', name: 'Z5: Formula potpune vjerojatnosti i Bayes', tool: 'bayes', fn: () => { document.getElementById('by_h').value = '0.55, 0.45'; document.getElementById('by_ah').value = '0.3, 0.6'; run_bayes(); } },
+      { col: 'Kolokvij 1a', name: 'Z6: Nezavisnost događaja A i B', tool: 'events', fn: () => { document.getElementById('ev_a').value = '0.5'; document.getElementById('ev_b').value = '0.4'; document.getElementById('ev_ab').value = '0.2'; run_events(); } },
+
+      { col: 'Kolokvij 1b', name: 'Z1: Aritmetička sredina, medijan, mod, percentil', tool: 'desc_quant', fn: () => { document.getElementById('dq_data').value = '2, 5, 3, -1, 4, 3, 1, 0, -2, 7'; run_desc_quant(); } },
+      { col: 'Kolokvij 1b', name: 'Z2: Varijanca, std. devijacija i IQR', tool: 'desc_quant', fn: () => { document.getElementById('dq_data').value = '10, 12, 14, 15, 18, 20, 22, 25'; run_desc_quant(); } },
+      { col: 'Kolokvij 1b', name: 'Z3: Kombinatorika (varijacije i kombinacije)', tool: 'comb', fn: () => { document.getElementById('cb_n').value = '8'; document.getElementById('cb_k').value = '3'; run_comb(); } },
+      { col: 'Kolokvij 1b', name: 'Z4: Događaji (unija, presjek, uvjetna vjerojatnost)', tool: 'events', fn: () => { document.getElementById('ev_a').value = '0.3'; document.getElementById('ev_b').value = '0.6'; document.getElementById('ev_ab').value = '0.18'; run_events(); } },
+      { col: 'Kolokvij 1b', name: 'Z5: Hipergeometrijska razdioba (izvlačenje bez vraćanja)', tool: 'disc_hyper', fn: () => { document.getElementById('dh_N').value = '52'; document.getElementById('dh_K').value = '13'; document.getElementById('dh_n').value = '5'; document.getElementById('dh_a').value = '2'; run_disc_hyper(); } },
+      { col: 'Kolokvij 1b', name: 'Z6: Nezavisnost događaja', tool: 'events', fn: () => { document.getElementById('ev_a').value = '0.5'; document.getElementById('ev_b').value = '0.5'; document.getElementById('ev_ab').value = '0.25'; run_events(); } },
+
+      // Kolokvij 2a (Z1–Z6)
       { col: 'Kolokvij 2a', name: 'Z1: Dvije nezavisne diskretne varijable (X, Y)', tool: 'two_disc', fn: () => { run_two_disc(); } },
-      { col: 'Kolokvij 2b', name: 'Z1: Diskretne varijable (X, S) — E(X+S)', tool: 'two_disc', fn: () => { document.getElementById('td_x').value='-3, -1, 2, 4'; document.getElementById('td_px').value='0.125, 0.5, 0.125, 0.25'; document.getElementById('td_y').value='-2, 2'; document.getElementById('td_py').value='0.5, 0.5'; run_two_disc(); } },
       { col: 'Kolokvij 2a', name: 'Z2: Dvodijelna gustoća f(x) s konstantom C', tool: 'cont_piece', fn: () => { run_cont_piece(); } },
-      { col: 'Kolokvij 2b', name: 'Z3: Minimum dvije igraće kockice', tool: 'two_dice', fn: () => { run_two_dice(); } },
       { col: 'Kolokvij 2a', name: 'Z3: Binomna B(7, 0.6) — P(X=4)', tool: 'disc_binom', fn: () => { document.getElementById('db_n').value='7'; document.getElementById('db_p').value='0.6'; document.getElementById('db_a').value='4'; document.getElementById('db_op').value='eq'; run_disc_binom(); } },
-      { col: 'Kolokvij 2a & 2b', name: 'Z4: Normalna N(500, 10²) — težina kruha', tool: 'cont_norm', fn: () => { document.getElementById('cn_mu').value='500'; document.getElementById('cn_sd').value='10'; document.getElementById('cn_a').value='490'; document.getElementById('cn_op').value='le'; run_cont_norm(); } },
-      { col: 'Kolokvij 2b', name: 'Z5: Z-test za sredinu (tablete, μ=300, σ=15)', tool: 'hyp_mean', fn: () => { document.getElementById('hm_x').value='295'; document.getElementById('hm_m0').value='300'; document.getElementById('hm_s').value='15'; document.getElementById('hm_n').value='25'; document.getElementById('hm_type').value='z'; run_hyp_mean(); } },
+      { col: 'Kolokvij 2a', name: 'Z4: Normalna N(500, 10²) — težina kruha', tool: 'cont_norm', fn: () => { document.getElementById('cn_mu').value='500'; document.getElementById('cn_sd').value='10'; document.getElementById('cn_a').value='490'; document.getElementById('cn_op').value='le'; run_cont_norm(); } },
+      { col: 'Kolokvij 2a', name: 'Z5: Z-test za sredinu (α = 0.05)', tool: 'hyp_mean', fn: () => { document.getElementById('hm_x').value='104.2'; document.getElementById('hm_m0').value='100'; document.getElementById('hm_s').value='8.5'; document.getElementById('hm_n').value='25'; document.getElementById('hm_type').value='z'; run_hyp_mean(); } },
       { col: 'Kolokvij 2a', name: 'Z6: Linearna regresija (doza lijeka)', tool: 'lin_reg', fn: () => { document.getElementById('lr_x').value='10, 20, 30, 40, 50'; document.getElementById('lr_y').value='5, 7, 9, 10, 12'; document.getElementById('lr_x0').value='25'; run_lin_reg(); } },
+
+      // Kolokvij 2b (Z1–Z6)
+      { col: 'Kolokvij 2b', name: 'Z1: Diskretne varijable (X, S) — E(X+S)', tool: 'two_disc', fn: () => { document.getElementById('td_x').value='-3, -1, 2, 4'; document.getElementById('td_px').value='0.125, 0.5, 0.125, 0.25'; document.getElementById('td_y').value='-2, 2'; document.getElementById('td_py').value='0.5, 0.5'; run_two_disc(); } },
+      { col: 'Kolokvij 2b', name: 'Z2: Uniformna razdioba U(a, b)', tool: 'cont_unif', fn: () => { document.getElementById('cu_a').value='-1'; document.getElementById('cu_b').value='3'; document.getElementById('cu_x').value='2'; run_cont_unif(); } },
+      { col: 'Kolokvij 2b', name: 'Z3: Minimum dvije igraće kockice', tool: 'two_dice', fn: () => { run_two_dice(); } },
+      { col: 'Kolokvij 2b', name: 'Z4: Normalna N(500, 10²) — vjerojatnost intervala', tool: 'cont_norm', fn: () => { document.getElementById('cn_mu').value='500'; document.getElementById('cn_sd').value='10'; document.getElementById('cn_op').value='between'; document.getElementById('cn_b_wrap').style.display='block'; document.getElementById('cn_a').value='485'; document.getElementById('cn_b').value='515'; run_cont_norm(); } },
+      { col: 'Kolokvij 2b', name: 'Z5: Z-test za sredinu (tablete, μ=300, σ=15)', tool: 'hyp_mean', fn: () => { document.getElementById('hm_x').value='295'; document.getElementById('hm_m0').value='300'; document.getElementById('hm_s').value='15'; document.getElementById('hm_n').value='25'; document.getElementById('hm_type').value='z'; run_hyp_mean(); } },
       { col: 'Kolokvij 2b', name: 'Z6: Linearna regresija (gnojivo i prinos)', tool: 'lin_reg', fn: () => { document.getElementById('lr_x').value='20, 40, 60, 80, 100'; document.getElementById('lr_y').value='2.5, 3.2, 3.9, 4.5, 5.0'; document.getElementById('lr_x0').value='70'; run_lin_reg(); } }
     ];
     window._kolCallbacks = cards.map(c => c.fn);
