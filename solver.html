@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UVIS FIPU — Interaktivni rješavač v8 (Svi Kolokviji)</title>
+<title>UVIS FIPU — Interaktivni rješavač v10 (Svi Kolokviji — Doslovni zadaci)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>
@@ -669,7 +669,7 @@ window.MathJax = {
       <div class="brand-badge">Σ</div>
       <div>
         <div>UVIS FIPU Solver</div>
-        <div class="brand-sub">Uvod u vjerojatnost i statistiku · v8</div>
+        <div class="brand-sub">Uvod u vjerojatnost i statistiku · v10</div>
       </div>
     </div>
     <div class="search-box">
@@ -1518,44 +1518,309 @@ renderers.kolokviji_hub = {
   desc: 'Odaberi bilo koji tip zadatka iz kolokvija 2024./25. — klikom se otvara odgovarajući alat s unaprijed učitanim brojevima i korak-po-korak postupkom.',
   html: () => {
     const cards = [
-      // Kolokvij 1a & 1b (Z1–Z6)
-      { col: 'Kolokvij 1a', name: 'Z1: Aritmetička sredina, mod, medijan, percentil', tool: 'desc_quant', fn: () => { document.getElementById('dq_data').value = '1, 4, 3, -3, 5, 3, 0, -1, -2, 8'; run_desc_quant(); } },
-      { col: 'Kolokvij 1a', name: 'Z2: Tablica frekvencija (vrste drveća)', tool: 'desc_qual', fn: () => { document.getElementById('dql_data').value = 'hrast, hrast, čempres, alepski bor, alepski bor, hrast, jela, alepski bor, čempres, hrast, čempres, alepski bor, jela, alepski bor, hrast'; run_desc_qual(); } },
-      { col: 'Kolokvij 1a', name: 'Z3: Kombinatorika (permutacije / kombinacije)', tool: 'comb', fn: () => { document.getElementById('cb_n').value = '10'; document.getElementById('cb_k').value = '3'; run_comb(); } },
-      { col: 'Kolokvij 1a', name: 'Z4: Operacije s događajima (unija, razlika, komplement)', tool: 'events', fn: () => { document.getElementById('ev_a').value = '0.4'; document.getElementById('ev_b').value = '0.5'; document.getElementById('ev_ab').value = '0.2'; run_events(); } },
-      { col: 'Kolokvij 1a', name: 'Z5: Formula potpune vjerojatnosti i Bayes', tool: 'bayes', fn: () => { document.getElementById('by_h').value = '0.55, 0.45'; document.getElementById('by_ah').value = '0.3, 0.6'; run_bayes(); } },
-      { col: 'Kolokvij 1a', name: 'Z6: Nezavisnost događaja A i B', tool: 'events', fn: () => { document.getElementById('ev_a').value = '0.5'; document.getElementById('ev_b').value = '0.4'; document.getElementById('ev_ab').value = '0.2'; run_events(); } },
+      // Kolokvij 1a (4.12.2024.)
+      {
+        col: 'Kolokvij 1a · 4.12.2024.',
+        name: 'Zadatak 1 (2 boda)',
+        desc: 'Zadani su podaci 1, 4, 3, −3, 5, 3, 0, −1, −2, 8. Nađite aritmetičku sredinu, mod, medijan i 20%-tni percentil tih podataka.',
+        tool: 'desc_quant',
+        fn: () => {
+          document.getElementById('dq_data').value = '1, 4, 3, -3, 5, 3, 0, -1, -2, 8';
+          run_desc_quant();
+        }
+      },
+      {
+        col: 'Kolokvij 1a · 4.12.2024.',
+        name: 'Zadatak 2 (2 boda)',
+        desc: 'Radnici šumarije u nekom parku popisuju vrste drveća koje se tamo nalaze. Na popisu se nalaze sljedeće vrste: hrast, hrast, čempres, alepski bor, alepski bor, hrast, jela, alepski bor, čempres, hrast, čempres, alepski bor, jela, alepski bor, hrast. Organizirajte navedene podatke u tablice frekvencija i relativnih frekvencija.',
+        tool: 'desc_qual',
+        fn: () => {
+          document.getElementById('dql_data').value = 'hrast, hrast, čempres, alepski bor, alepski bor, hrast, jela, alepski bor, čempres, hrast, čempres, alepski bor, jela, alepski bor, hrast';
+          run_desc_qual();
+        }
+      },
+      {
+        col: 'Kolokvij 1a · 4.12.2024.',
+        name: 'Zadatak 3 (2 boda)',
+        desc: 'Dolazite u restoran s namjerom da pojedete predjelo, glavno jelo i desert. Pretpostavimo da je na meniju 6 predjela, 12 glavnih jela i 4 deserta. Koliko različitih slijedova (tri jela koja uključuju predjelo, glavno jelo i desert) možete ukupno odabrati?',
+        tool: 'comb',
+        fn: () => {
+          document.getElementById('cb_n').value = '12';
+          document.getElementById('cb_k').value = '3';
+          run_comb();
+        }
+      },
+      {
+        col: 'Kolokvij 1a · 4.12.2024.',
+        name: 'Zadatak 4 (2 boda)',
+        desc: 'Na slučajan način bacate simetričnu kockicu. Neka je A slučajan događaj "na kockici je pao neparan broj", a B slučajan događaj "na kockici je pao broj manji ili jednak od 2". Da li su slučajni događaji A i B nezavisni? Neka je C slučajan događaj "na kockici je pao broj veći ili jednak od 5". Da li su slučajni događaji A, B i C nezavisni?',
+        tool: 'events',
+        fn: () => {
+          document.getElementById('ev_a').value = '0.5';
+          document.getElementById('ev_b').value = '0.3333';
+          document.getElementById('ev_ab').value = '0.1667';
+          run_events();
+        }
+      },
+      {
+        col: 'Kolokvij 1a · 4.12.2024.',
+        name: 'Zadatak 5 (2 boda)',
+        desc: 'Na stolu se nalaze dvije neprozirne vrećice s bombonima. U prvoj se nalazi 7 bombona Kiki i 3 bombona Bronhi, a u drugoj 4 bombona Kiki i 6 bombona Bronhi. Bacate novčić da biste odabrali kutiju. Ako padne glava odabrat ćete prvu kutiju, a ako padne pismo odabrat ćete drugu kutiju. U oba slučaja na slučajan način odabirete jedan bombon iz kutije. Novčić je nesimetričan: vjerojatnost da će pasti glava je 0,55, a vjerojatnost da će pasti pismo je 0,45. Koja je vjerojatnost da ćete izvući bombon Bronhi? Ako je izvučeni bombon Bronhi, koja je vjerojatnost da ste ga odabrali iz druge kutije?',
+        tool: 'bayes',
+        fn: () => {
+          document.getElementById('by_h').value = '0.55, 0.45';
+          document.getElementById('by_ah').value = '0.3, 0.6';
+          run_bayes();
+        }
+      },
+      {
+        col: 'Kolokvij 1a · 4.12.2024.',
+        name: 'Zadatak 6 (2 boda)',
+        desc: 'Zadan je prostor elementarnih događaja Ω = {1, 2, 3, 4, 5, 6} i na njemu vjerojatnost P takva da je P(1) = P(2) = P(5) = P(6) = 1/8 i P(3) = P(4) = 1/4. Uzmimo slučajne događaje A = {3, 4, 5, 6} i B = {2, 3, 4}. Izračunajte P(A ∪ B), P(A \\ B) i P(Bᶜ).',
+        tool: 'events',
+        fn: () => {
+          document.getElementById('ev_a').value = '0.75';
+          document.getElementById('ev_b').value = '0.625';
+          document.getElementById('ev_ab').value = '0.5';
+          run_events();
+        }
+      },
 
-      { col: 'Kolokvij 1b', name: 'Z1: Aritmetička sredina, medijan, mod, percentil', tool: 'desc_quant', fn: () => { document.getElementById('dq_data').value = '2, 5, 3, -1, 4, 3, 1, 0, -2, 7'; run_desc_quant(); } },
-      { col: 'Kolokvij 1b', name: 'Z2: Varijanca, std. devijacija i IQR', tool: 'desc_quant', fn: () => { document.getElementById('dq_data').value = '10, 12, 14, 15, 18, 20, 22, 25'; run_desc_quant(); } },
-      { col: 'Kolokvij 1b', name: 'Z3: Kombinatorika (varijacije i kombinacije)', tool: 'comb', fn: () => { document.getElementById('cb_n').value = '8'; document.getElementById('cb_k').value = '3'; run_comb(); } },
-      { col: 'Kolokvij 1b', name: 'Z4: Događaji (unija, presjek, uvjetna vjerojatnost)', tool: 'events', fn: () => { document.getElementById('ev_a').value = '0.3'; document.getElementById('ev_b').value = '0.6'; document.getElementById('ev_ab').value = '0.18'; run_events(); } },
-      { col: 'Kolokvij 1b', name: 'Z5: Hipergeometrijska razdioba (izvlačenje bez vraćanja)', tool: 'disc_hyper', fn: () => { document.getElementById('dh_N').value = '52'; document.getElementById('dh_K').value = '13'; document.getElementById('dh_n').value = '5'; document.getElementById('dh_a').value = '2'; run_disc_hyper(); } },
-      { col: 'Kolokvij 1b', name: 'Z6: Nezavisnost događaja', tool: 'events', fn: () => { document.getElementById('ev_a').value = '0.5'; document.getElementById('ev_b').value = '0.5'; document.getElementById('ev_ab').value = '0.25'; run_events(); } },
+      // Kolokvij 1b (4.12.2024.)
+      {
+        col: 'Kolokvij 1b · 4.12.2024.',
+        name: 'Zadatak 1 (2 boda)',
+        desc: 'Zadani su podaci 1, 2, 4, −4, 5, 4, 0, −1, −2, 6. Nađite aritmetičku sredinu, mod, medijan i 70%-tni percentil tih podataka.',
+        tool: 'desc_quant',
+        fn: () => {
+          document.getElementById('dq_data').value = '1, 2, 4, -4, 5, 4, 0, -1, -2, 6';
+          run_desc_quant();
+        }
+      },
+      {
+        col: 'Kolokvij 1b · 4.12.2024.',
+        name: 'Zadatak 2 (2 boda)',
+        desc: 'Zadana su dva niza podatka x = (−5, −3, −1, 0, 1, 3, 5) i y = (1, 3, 5, 6, 7, 9, 11). Usporedite njihove varijance. Da li su iste? Obrazložite/izračunajte.',
+        tool: 'desc_quant',
+        fn: () => {
+          document.getElementById('dq_data').value = '-5, -3, -1, 0, 1, 3, 5';
+          run_desc_quant();
+        }
+      },
+      {
+        col: 'Kolokvij 1b · 4.12.2024.',
+        name: 'Zadatak 3 (2 boda)',
+        desc: 'Pretpostavimo da se od Pule do Trsta može doći prolazeći preko 4 različite ceste, od Trsta do Venecije preko 5 i od Venecije do Milana preko 6 različitih cesta. Na koliko se različitih načina (prolaskom barem jedne dionice puta različitom cestom) može doći od Pule do Milana (preko Trsta i Venecije)?',
+        tool: 'comb',
+        fn: () => {
+          document.getElementById('cb_n').value = '6';
+          document.getElementById('cb_k').value = '3';
+          run_comb();
+        }
+      },
+      {
+        col: 'Kolokvij 1b · 4.12.2024.',
+        name: 'Zadatak 4 (2 boda)',
+        desc: 'Na stolu se nalazi 10 karata (okrenutih slikom prema stolu) koje su označene brojevima od 1 do 10. Na slučajan način odaberete jednu kartu. Neka je A slučajan događaj "odabrana karta je označena parnim brojem", a B slučajan događaj "odabrana karta je označena brojem manjim ili jednakim od broja 2". Da li su slučajni događaji A i B nezavisni? Neka je C slučajan događaj "odabrana karta je označena brojem većim od 5". Da li su slučajni događaji A, B i C nezavisni?',
+        tool: 'events',
+        fn: () => {
+          document.getElementById('ev_a').value = '0.5';
+          document.getElementById('ev_b').value = '0.2';
+          document.getElementById('ev_ab').value = '0.1';
+          run_events();
+        }
+      },
+      {
+        col: 'Kolokvij 1b · 4.12.2024.',
+        name: 'Zadatak 5 (2 boda)',
+        desc: 'Na slučajan način i nezavisno bacate dva simetrična novčića. Ako na oba novčića padne glava izvlačite jednu kartu (na slučajan način) iz špila karata koji se nalazi pred vama. Ako na oba novčića padne pismo izvlačite dvije karte (na slučajan način, bez vraćanja karata u špil) iz špila karata, a ako na jednom novčiću padne pismo, a na drugom glava, onda izvlačite tri karte (na slučajan način, bez vraćanja karata u špil) iz špila karata. Koja je vjerojatnost da će se među izvučenim kartama naći barem jedna crvena? (Napomena: špil karata sadrži 52 karte podijeljene u 4 boje pri čemu su karte označene brojevima od 2 do 10 te oznakama J, D, K te kartu "As". Boje karata su srce, karo, pik i tref, od čega su prve dvije crvene, a druge dvije crne.)',
+        tool: 'bayes',
+        fn: () => {
+          document.getElementById('by_h').value = '0.25, 0.25, 0.5';
+          document.getElementById('by_ah').value = '0.5, 0.7549, 0.8824';
+          run_bayes();
+        }
+      },
+      {
+        col: 'Kolokvij 1b · 4.12.2024.',
+        name: 'Zadatak 6 (2 boda)',
+        desc: 'Zadan je prostor elementarnih događaja Ω = {1, 2, 3, 4, 5, 6} i na njemu vjerojatnost P takva da je P(1) = P(2) = P(5) = P(6) = 1/12 i P(3) = P(4) = 1/3. Uzmimo slučajne događaje A = {1, 3, 4, 5} i B = {2, 3, 4}. Izračunajte P(A ∪ B), P(A \\ B) i P(Bᶜ).',
+        tool: 'events',
+        fn: () => {
+          document.getElementById('ev_a').value = '0.8333';
+          document.getElementById('ev_b').value = '0.75';
+          document.getElementById('ev_ab').value = '0.6667';
+          run_events();
+        }
+      },
 
-      // Kolokvij 2a (Z1–Z6)
-      { col: 'Kolokvij 2a', name: 'Z1: Dvije nezavisne diskretne varijable (X, Y)', tool: 'two_disc', fn: () => { run_two_disc(); } },
-      { col: 'Kolokvij 2a', name: 'Z2: Dvodijelna gustoća f(x) s konstantom C', tool: 'cont_piece', fn: () => { run_cont_piece(); } },
-      { col: 'Kolokvij 2a', name: 'Z3: Binomna B(7, 0.6) — P(X=4)', tool: 'disc_binom', fn: () => { document.getElementById('db_n').value='7'; document.getElementById('db_p').value='0.6'; document.getElementById('db_a').value='4'; document.getElementById('db_op').value='eq'; run_disc_binom(); } },
-      { col: 'Kolokvij 2a', name: 'Z4: Normalna N(500, 10²) — težina kruha', tool: 'cont_norm', fn: () => { document.getElementById('cn_mu').value='500'; document.getElementById('cn_sd').value='10'; document.getElementById('cn_a').value='490'; document.getElementById('cn_op').value='le'; run_cont_norm(); } },
-      { col: 'Kolokvij 2a', name: 'Z5: Z-test za sredinu (α = 0.05)', tool: 'hyp_mean', fn: () => { document.getElementById('hm_x').value='104.2'; document.getElementById('hm_m0').value='100'; document.getElementById('hm_s').value='8.5'; document.getElementById('hm_n').value='25'; document.getElementById('hm_type').value='z'; run_hyp_mean(); } },
-      { col: 'Kolokvij 2a', name: 'Z6: Linearna regresija (doza lijeka)', tool: 'lin_reg', fn: () => { document.getElementById('lr_x').value='10, 20, 30, 40, 50'; document.getElementById('lr_y').value='5, 7, 9, 10, 12'; document.getElementById('lr_x0').value='25'; run_lin_reg(); } },
+      // Kolokvij 2a (29.1.2025.)
+      {
+        col: 'Kolokvij 2a · 29.1.2025.',
+        name: 'Zadatak 1 (2 boda)',
+        desc: 'Nezavisne diskretne slučajne varijable X i Y zadane su razdiobama: X ~ (−2, 0, 3, 5; p = 0,2, 0,3, 0,4, 0,1) i Y ~ (1, 2, 4, 6; p = 0,25, 0,25, 0,25, 0,25). Izračunajte P(X ≤ 2), zatim E(X + Y) te Var(2X − Y).',
+        tool: 'two_disc',
+        fn: () => {
+          document.getElementById('td_x').value = '-2, 0, 3, 5';
+          document.getElementById('td_px').value = '0.2, 0.3, 0.4, 0.1';
+          document.getElementById('td_y').value = '1, 2, 4, 6';
+          document.getElementById('td_py').value = '0.25, 0.25, 0.25, 0.25';
+          document.getElementById('td_a').value = '2';
+          document.getElementById('td_b').value = '-1';
+          run_two_disc();
+        }
+      },
+      {
+        col: 'Kolokvij 2a · 29.1.2025.',
+        name: 'Zadatak 2 (2 boda)',
+        desc: 'Zadana je funkcija f sa f(x) = C(x + 1) za −1 ≤ x ≤ 0, f(x) = C(1 − x) za 0 ≤ x ≤ 1, te f(x) = 0 inače. i) Nađite konstantu C da bi f bila vjerojatnosna funkcija gustoće. ii) Neka je X slučajna varijabla s funkcijom gustoće f. Izračunajte P(X ≤ 0,5) i P(−0,5 ≤ X ≤ 0,5).',
+        tool: 'cont_piece',
+        fn: () => {
+          run_cont_piece();
+        }
+      },
+      {
+        col: 'Kolokvij 2a · 29.1.2025.',
+        name: 'Zadatak 3 (2 boda)',
+        desc: 'Nesimetričan novčić nezavisno bacate 7 puta. Vjerojatnost da će u bilo kojem bacanju pasti glava iznosi 0,6. Koja je vjerojatnost da će u tih 7 bacanja 4 puta pasti glava? Koja je vjerojatnost da će u prva tri bacanja pasti glava (a nakon toga bilo pismo ili glava)?',
+        tool: 'disc_binom',
+        fn: () => {
+          document.getElementById('db_n').value = '7';
+          document.getElementById('db_p').value = '0.6';
+          document.getElementById('db_a').value = '4';
+          document.getElementById('db_op').value = 'eq';
+          run_disc_binom();
+        }
+      },
+      {
+        col: 'Kolokvij 2a · 29.1.2025.',
+        name: 'Zadatak 4 (2 boda)',
+        desc: 'Pretpostavimo da je težina kruha u pekari normalno distribuirana s očekivanjem μ = 500 grama i standardnom devijacijom σ = 10 grama. a) Koja je vjerojatnost da slučajno odabrani kruh teži manje od 490 grama? b) Kolika je vjerojatnost da će težina kruha biti između 490 grama i 510 grama? c) Kolika je težina kruha ispod koje se nalazi 5% svih proizvedenih kruhova? Zadani su podaci: Φ(0) = 0,5, Φ(−1) = 0,15866, Φ(−1,6449) = 0,05 i Φ(−1,96) = 0,025.',
+        tool: 'cont_norm',
+        fn: () => {
+          document.getElementById('cn_mu').value = '500';
+          document.getElementById('cn_sd').value = '10';
+          document.getElementById('cn_a').value = '490';
+          document.getElementById('cn_op').value = 'le';
+          run_cont_norm();
+        }
+      },
+      {
+        col: 'Kolokvij 2a · 29.1.2025.',
+        name: 'Zadatak 5 (2 boda)',
+        desc: 'Tvornica tvrdi da su težine pakiranja proizvoda normalno distribuirane s očekivanjem μ = 100 grama i standardnom devijacijom σ = 5 grama. Komisija za kontrolu kvalitete je na slučajan način odabrala 20 proizvoda i ustanovila da im je prosječna težina jednaka 98,5 grama. Da li se na osnovu tog uzorka može tvrditi da je težina proizvoda koje proizvodi pekara jednaka 100 grama? Iskoristite naučeno o testiranju statističkih hipoteza da provjerite tu tvrdnju, a za razinu značajnosti testa koristite α = 5%.',
+        tool: 'hyp_mean',
+        fn: () => {
+          document.getElementById('hm_x').value = '98.5';
+          document.getElementById('hm_m0').value = '100';
+          document.getElementById('hm_s').value = '5';
+          document.getElementById('hm_n').value = '20';
+          document.getElementById('hm_a').value = '0.05';
+          document.getElementById('hm_type').value = 'z';
+          run_hyp_mean();
+        }
+      },
+      {
+        col: 'Kolokvij 2a · 29.1.2025.',
+        name: 'Zadatak 6 (2 boda)',
+        desc: 'Farmaceutska kompanija analizira povezanost doze lijeka (x, u mg) i smanjenja razine krvnog tlaka (y, u mmHg) prema sljedećim podacima: (10, 5), (20, 7), (30, 9), (40, 10), (50, 12). Nađite jednadžbu regresijskog pravca koji dovodi u vezu vrijednosti od y u odnosu na x. Koje bi se smanjenje krvnog tlaka očekivalo za dozu od 25 miligrama?',
+        tool: 'lin_reg',
+        fn: () => {
+          document.getElementById('lr_x').value = '10, 20, 30, 40, 50';
+          document.getElementById('lr_y').value = '5, 7, 9, 10, 12';
+          document.getElementById('lr_x0').value = '25';
+          run_lin_reg();
+        }
+      },
 
-      // Kolokvij 2b (Z1–Z6)
-      { col: 'Kolokvij 2b', name: 'Z1: Diskretne varijable (X, S) — E(X+S)', tool: 'two_disc', fn: () => { document.getElementById('td_x').value='-3, -1, 2, 4'; document.getElementById('td_px').value='0.125, 0.5, 0.125, 0.25'; document.getElementById('td_y').value='-2, 2'; document.getElementById('td_py').value='0.5, 0.5'; run_two_disc(); } },
-      { col: 'Kolokvij 2b', name: 'Z2: Uniformna razdioba U(a, b)', tool: 'cont_unif', fn: () => { document.getElementById('cu_a').value='-1'; document.getElementById('cu_b').value='3'; document.getElementById('cu_x').value='2'; run_cont_unif(); } },
-      { col: 'Kolokvij 2b', name: 'Z3: Minimum dvije igraće kockice', tool: 'two_dice', fn: () => { run_two_dice(); } },
-      { col: 'Kolokvij 2b', name: 'Z4: Normalna N(500, 10²) — vjerojatnost intervala', tool: 'cont_norm', fn: () => { document.getElementById('cn_mu').value='500'; document.getElementById('cn_sd').value='10'; document.getElementById('cn_op').value='between'; document.getElementById('cn_b_wrap').style.display='block'; document.getElementById('cn_a').value='485'; document.getElementById('cn_b').value='515'; run_cont_norm(); } },
-      { col: 'Kolokvij 2b', name: 'Z5: Z-test za sredinu (tablete, μ=300, σ=15)', tool: 'hyp_mean', fn: () => { document.getElementById('hm_x').value='295'; document.getElementById('hm_m0').value='300'; document.getElementById('hm_s').value='15'; document.getElementById('hm_n').value='25'; document.getElementById('hm_type').value='z'; run_hyp_mean(); } },
-      { col: 'Kolokvij 2b', name: 'Z6: Linearna regresija (gnojivo i prinos)', tool: 'lin_reg', fn: () => { document.getElementById('lr_x').value='20, 40, 60, 80, 100'; document.getElementById('lr_y').value='2.5, 3.2, 3.9, 4.5, 5.0'; document.getElementById('lr_x0').value='70'; run_lin_reg(); } }
+      // Kolokvij 2b (29.1.2025.)
+      {
+        col: 'Kolokvij 2b · 29.1.2025.',
+        name: 'Zadatak 1 (2 boda)',
+        desc: 'Diskretne slučajne varijable X i S (ne nužno nezavisne) zadane su razdiobama: X ~ (−3, −1, 2, 4; p = 1/8, 1/2, 1/8, 1/4) i S ~ (−2, 2; p = 1/2, 1/2). Izračunajte P(X ≤ 2), zatim E(X + S) te E(X²S²).',
+        tool: 'two_disc',
+        fn: () => {
+          document.getElementById('td_x').value = '-3, -1, 2, 4';
+          document.getElementById('td_px').value = '0.125, 0.5, 0.125, 0.25';
+          document.getElementById('td_y').value = '-2, 2';
+          document.getElementById('td_py').value = '0.5, 0.5';
+          document.getElementById('td_a').value = '1';
+          document.getElementById('td_b').value = '1';
+          run_two_disc();
+        }
+      },
+      {
+        col: 'Kolokvij 2b · 29.1.2025.',
+        name: 'Zadatak 2 (2 boda)',
+        desc: 'Zadane su dvije uniformne slučajne varijable U ~ U(0, 2) i V ~ U(−1, 3). i) Koje su funkcije gustoće tih slučajnih varijabli? Izračunajte P(V > 2). ii) Izračunajte E(V² − √U).',
+        tool: 'cont_unif',
+        fn: () => {
+          document.getElementById('cu_a').value = '-1';
+          document.getElementById('cu_b').value = '3';
+          document.getElementById('cu_x').value = '2';
+          run_cont_unif();
+        }
+      },
+      {
+        col: 'Kolokvij 2b · 29.1.2025.',
+        name: 'Zadatak 3 (2 boda)',
+        desc: 'Na slučajan način i nezavisno bacamo dvije igraće kockice. Skup elementarnih događaja možemo modelirati skupom Ω = {(i, j) | i, j = 1, 2, 3, 4, 5, 6} na kojem je definirana vjerojatnost P takva da je vjerojatnost svakog od elementarnih događaja ista. Neka je m slučajna varijabla koja je jednaka minimumu brojeva koji su pali na kockicama (brojevi koji su pali mogu biti i jednaki, a minimum dva ista broja je jednak jednom od njih). Odredite razdiobu slučajne varijable m.',
+        tool: 'two_dice',
+        fn: () => {
+          run_two_dice();
+        }
+      },
+      {
+        col: 'Kolokvij 2b · 29.1.2025.',
+        name: 'Zadatak 4 (2 boda)',
+        desc: 'Pretpostavimo da je težina kruha u pekari normalno distribuirana s očekivanjem μ = 500 grama i standardnom devijacijom σ = 10 grama. a) Koja je vjerojatnost da slučajno odabrani kruh teži manje od 490 grama? b) Kolika je vjerojatnost da će težina kruha biti između 490 grama i 510 grama? c) Kolika je težina kruha ispod koje se nalazi 5% svih proizvedenih kruhova? Zadani su podaci: Φ(0) = 0,5, Φ(−1) = 0,15866, Φ(−1,6449) = 0,05 i Φ(−1,96) = 0,025.',
+        tool: 'cont_norm',
+        fn: () => {
+          document.getElementById('cn_mu').value = '500';
+          document.getElementById('cn_sd').value = '10';
+          document.getElementById('cn_op').value = 'between';
+          document.getElementById('cn_b_wrap').style.display = 'block';
+          document.getElementById('cn_a').value = '490';
+          document.getElementById('cn_b').value = '510';
+          run_cont_norm();
+        }
+      },
+      {
+        col: 'Kolokvij 2b · 29.1.2025.',
+        name: 'Zadatak 5 (2 boda)',
+        desc: 'Farmaceutska kompanija tvrdi da tablete koje proizvodi imaju prosječnu masu μ = 300 miligrama sa standardnom devijacijom σ = 15 miligrama te da je razdioba mase u skladu s normalnom razdiobom. Komisija za kontrolu kvalitete je na slučajan način odabrala uzorak od 25 tableta i ustanovila da je prosječna masa tableta iz uzorka 295 miligrama. Da li se na osnovu tog uzorka može tvrditi da je prosječna masa tableta koje proizvodi kompanija 300 miligrama? Iskoristite naučeno o testiranju statističkih hipoteza da provjerite tu tvrdnju, a za razinu značajnosti testa koristite α = 5%.',
+        tool: 'hyp_mean',
+        fn: () => {
+          document.getElementById('hm_x').value = '295';
+          document.getElementById('hm_m0').value = '300';
+          document.getElementById('hm_s').value = '15';
+          document.getElementById('hm_n').value = '25';
+          document.getElementById('hm_a').value = '0.05';
+          document.getElementById('hm_type').value = 'z';
+          run_hyp_mean();
+        }
+      },
+      {
+        col: 'Kolokvij 2b · 29.1.2025.',
+        name: 'Zadatak 6 (2 boda)',
+        desc: 'Poljoprivredna udruga proučava povezanost količine gnojiva (x, u kg/ha) i prinosa usjeva (y, u t/ha) prema sljedećim podacima: (20, 2.5), (40, 3.2), (60, 3.9), (80, 4.5), (100, 5.0). Nađite jednadžbu regresijskog pravca koji dovodi u vezu vrijednosti od y u odnosu na x. Koliki prinos možemo očekivati za 70 kg/ha primijenjenog gnojiva?',
+        tool: 'lin_reg',
+        fn: () => {
+          document.getElementById('lr_x').value = '20, 40, 60, 80, 100';
+          document.getElementById('lr_y').value = '2.5, 3.2, 3.9, 4.5, 5.0';
+          document.getElementById('lr_x0').value = '70';
+          run_lin_reg();
+        }
+      }
     ];
     window._kolCallbacks = cards.map(c => c.fn);
-    return `<div class="card"><div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr))">
+    return `<div class="card"><div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(360px, 1fr))">
       ${cards.map((c, idx) => `
         <div class="kpi" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px">
           <div>
             <div class="kpi-label">${c.col}</div>
             <div style="font-weight:600;font-size:0.9rem;margin-top:4px;color:#0f172a">${c.name}</div>
+            <div style="font-size:0.78rem;color:#64748b;margin-top:5px;line-height:1.45">${c.desc}</div>
           </div>
           <button class="btn btn-primary btn-sm" onclick="selectTool('${c.tool}');setTimeout(()=>window._kolCallbacks[${idx}](),60)">Riješi step-by-step →</button>
         </div>`).join('')}
